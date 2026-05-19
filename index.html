@@ -8,13 +8,16 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 min-h-screen">
-    <div class="container mx-auto px-4 py-8 max-w-4xl">
+<body class="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 min-h-screen relative overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-blue-400 rounded-full opacity-20 blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-400 rounded-full opacity-20 blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-pink-400 rounded-full opacity-10 blur-3xl"></div>
+    <div class="container mx-auto px-4 py-8 max-w-4xl relative z-10">
         <header class="text-center mb-12">
             <div class="relative inline-block mb-6">
                 <div class="w-32 h-32 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 p-1">
                     <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
-                        <img id="avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=123" alt="头像" class="w-full h-full object-cover">
+                        <img id="avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=campus" alt="头像" class="w-full h-full object-cover">
                     </div>
                 </div>
                 <div class="absolute -bottom-2 -right-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
