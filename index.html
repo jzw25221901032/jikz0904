@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园个人简介</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px 30px;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.5);
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .name {
+            color: white;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 15px;
+            letter-spacing: 2px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .info-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        .icon-school {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #e65c00;
+        }
+
+        .icon-major {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #00a896;
+        }
+
+        .icon-grade {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #e65c00;
+        }
+
+        .icon-phone {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #00a896;
+        }
+
+        .icon-email {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #e65c00;
+        }
+
+        .icon-location {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #00a896;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .skills-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px 30px 30px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .edit-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .header {
+                padding: 30px 20px 20px;
+            }
+
+            .avatar {
+                width: 100px;
+                height: 100px;
+            }
+
+            .name {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="edit-btn" onclick="openEditModal()">✏️</button>
+            <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=young%20asian%20student%20portrait%20professional%20headshot%20friendly%20smile%20clean%20background&image_size=portrait_4_3" alt="头像" class="avatar">
+            <div class="name">张三</div>
+            <div class="title">计算机科学与技术专业 · 大三</div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <div class="section-title">基本信息</div>
+                <ul class="info-list">
+                    <li class="info-item">
+                        <div class="info-icon icon-school">🏛️</div>
+                        <div class="info-text">
+                            <div class="info-label">学校</div>
+                            <div class="info-value" id="school">北京大学</div>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <div class="info-icon icon-major">📚</div>
+                        <div class="info-text">
+                            <div class="info-label">专业</div>
+                            <div class="info-value" id="major">计算机科学与技术</div>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <div class="info-icon icon-grade">🎓</div>
+                        <div class="info-text">
+                            <div class="info-label">年级</div>
+                            <div class="info-value" id="grade">2022级</div>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <div class="info-icon icon-phone">📱</div>
+                        <div class="info-text">
+                            <div class="info-label">联系电话</div>
+                            <div class="info-value" id="phone">138****8888</div>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <div class="info-icon icon-email">✉️</div>
+                        <div class="info-text">
+                            <div class="info-label">邮箱</div>
+                            <div class="info-value" id="email">zhangsan@pku.edu.cn</div>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <div class="info-icon icon-location">📍</div>
+                        <div class="info-text">
+                            <div class="info-label">所在地</div>
+                            <div class="info-value" id="location">北京市海淀区</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">专业技能</div>
+                <div class="skills-section" id="skills">
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">HTML/CSS</span>
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">Git</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">个人简介</div>
+                <p id="bio" style="color: #666; line-height: 1.8; font-size: 14px; background: #f8f9fa; padding: 15px; border-radius: 10px;">
+                    热爱编程，专注于软件开发领域。在校期间积极参与各类技术竞赛和开源项目，具备良好的团队协作能力和学习能力。
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            🎓 校园个人简介 · 记录青春
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeEditModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-title">编辑个人信息</div>
+            <div class="form-group">
+                <label>姓名</label>
+                <input type="text" id="editName" value="张三">
+            </div>
+            <div class="form-group">
+                <label>学校</label>
+                <input type="text" id="editSchool" value="北京大学">
+            </div>
+            <div class="form-group">
+                <label>专业</label>
+                <input type="text" id="editMajor" value="计算机科学与技术">
+            </div>
+            <div class="form-group">
+                <label>年级</label>
+                <input type="text" id="editGrade" value="2022级">
+            </div>
+            <div class="form-group">
+                <label>联系电话</label>
+                <input type="text" id="editPhone" value="138****8888">
+            </div>
+            <div class="form-group">
+                <label>邮箱</label>
+                <input type="text" id="editEmail" value="zhangsan@pku.edu.cn">
+            </div>
+            <div class="form-group">
+                <label>所在地</label>
+                <input type="text" id="editLocation" value="北京市海淀区">
+            </div>
+            <div class="form-group">
+                <label>专业技能（用逗号分隔）</label>
+                <input type="text" id="editSkills" value="Java,Python,JavaScript,HTML/CSS,MySQL,Git">
+            </div>
+            <div class="form-group">
+                <label>个人简介</label>
+                <textarea id="editBio">热爱编程，专注于软件开发领域。在校期间积极参与各类技术竞赛和开源项目，具备良好的团队协作能力和学习能力。</textarea>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="closeEditModal()">取消</button>
+                <button class="btn btn-primary" onclick="saveChanges()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openEditModal() {
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeEditModal(event) {
+            if (!event || event.target.classList.contains('modal-overlay')) {
+                document.getElementById('modalOverlay').classList.remove('active');
+            }
+        }
+
+        function saveChanges() {
+            document.querySelector('.name').textContent = document.getElementById('editName').value;
+            document.querySelector('.title').textContent = document.getElementById('editMajor').value + ' · ' + 
+                document.getElementById('editGrade').value.replace('级', '级学生');
+            
+            document.getElementById('school').textContent = document.getElementById('editSchool').value;
+            document.getElementById('major').textContent = document.getElementById('editMajor').value;
+            document.getElementById('grade').textContent = document.getElementById('editGrade').value;
+            document.getElementById('phone').textContent = document.getElementById('editPhone').value;
+            document.getElementById('email').textContent = document.getElementById('editEmail').value;
+            document.getElementById('location').textContent = document.getElementById('editLocation').value;
+            document.getElementById('bio').textContent = document.getElementById('editBio').value;
+
+            const skills = document.getElementById('editSkills').value.split(',').map(s => s.trim()).filter(s => s);
+            const skillsContainer = document.getElementById('skills');
+            skillsContainer.innerHTML = skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('');
+
+            closeEditModal();
+        }
+    </script>
+</body>
+</html>
